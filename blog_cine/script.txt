@@ -1,0 +1,266 @@
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("Blog de Informática cargado.");
+
+    // Lógica para el login de usuario
+    const loginForm = document.getElementById('login-form');
+    const loginMessage = document.getElementById('login-message');
+
+    if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'usuario' && password === 'password123') {
+                loginMessage.textContent = '¡Inicio de sesión exitoso! Bienvenido.';
+                loginMessage.classList.remove('d-none', 'text-danger');
+                loginMessage.classList.add('text-success', 'd-block');
+                loginForm.reset();
+            } else {
+                loginMessage.textContent = 'Usuario o contraseña incorrectos. Inténtalo de nuevo.';
+                loginMessage.classList.remove('d-none', 'text-success');
+                loginMessage.classList.add('text-danger', 'd-block');
+            }
+
+            setTimeout(() => {
+                loginMessage.classList.add('d-none');
+            }, 5000);
+        });
+    }
+
+    // Smooth Scroll para enlaces de la navbar
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+        link.addEventListener('click', function(event) {
+            const targetId = this.getAttribute('href');
+            if (targetId.startsWith('#')) {
+                event.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const offsetPosition = targetElement.offsetTop - navbarHeight;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+
+                const navbarToggler = document.querySelector('.navbar-toggler');
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarToggler && navbarCollapse && navbarCollapse.classList.contains('show')) {
+                    const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+                    bsCollapse.hide();
+                }
+            }
+        });
+    });
+
+    // Activar la clase 'active' en el nav-link al hacer scroll
+    const sections = document.querySelectorAll('section, header');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+    function activateNavLink() {
+        let current = '';
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= sectionTop - document.querySelector('.navbar').offsetHeight - 10) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(current)) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', activateNavLink);
+    activateNavLink();
+
+    // --- Lógica para abrir Modales de Noticias ---
+    const readMoreButtons = document.querySelectorAll('.read-more-btn');
+    const articleModalLabel = document.getElementById('articleModalLabel');
+    const modalArticleContent = document.getElementById('modalArticleContent');
+
+    // Datos de ejemplo para los artículos de noticias
+    const articlesData = {
+        noticia1: {
+            title: "Festival de Cine Independiente: Las Joyas Ocultas",
+            content: `
+                <p>El Festival de Cine Independiente de este año nos ha brindado una colección de obras maestras que desafían las convenciones y exploran nuevas narrativas. Desde dramas conmovedores hasta innovadores documentales, estos filmes demuestran el poder de la creatividad y la visión artística.</p>
+                <p>Entre los destacados se encuentra "El susurro del páramo", una película venezolana que narra una emotiva historia de resiliencia en los Andes, capturando la esencia de la cultura local con paisajes impresionantes.</p>
+                <p>La crítica ha elogiado la audacia de los directores y la profundidad de sus historias. Este festival es una cita ineludible para los amantes del cine que buscan propuestas diferentes y auténticas.</p>
+            `
+        },
+        noticia2: {
+            title: "Revolución en la Sala: Tecnología de Sonido Inmersivo",
+            content: `
+                <p>La experiencia cinematográfica está siendo transformada por las nuevas tecnologías de sonido inmersivo. Olvídate del sonido estéreo tradicional; ahora, cada detalle, desde el susurro más leve hasta la explosión más atronadora, te envuelve desde todas las direcciones.</p>
+                <p>Nuestras salas han sido equipadas con sistemas de última generación que distribuyen el audio de manera tridimensional, creando una atmósfera que te sumerge por completo en la película. Sentirás que estás dentro de la acción, con sonidos que provienen de arriba, abajo y a tu alrededor.</p>
+                <p>Esta innovación no solo mejora la calidad de audio, sino que también intensifica las emociones y la conexión con la historia. ¡Prepárate para escuchar el cine como nunca antes!</p>
+            `
+        },
+        noticia3: {
+            title: "Entrevista Exclusiva: El Ascenso de un Director Local",
+            content: `
+                <p>Tuvimos el honor de conversar con Sofía Ramírez, la talentosa directora detrás de "Luces de Caracas", la película venezolana que está conquistando corazones y festivales. Sofía nos compartió su viaje, desde sus inicios en el cine independiente hasta el reconocimiento internacional.</p>
+                <p>"Mi inspiración siempre ha sido la realidad que nos rodea, las historias de nuestra gente, con sus luchas y esperanzas. Quiero que mi cine sea un espejo y una ventana", comentó Sofía.</p>
+                <p>Hablamos sobre los desafíos de la producción local, la importancia de apoyar el talento emergente y sus próximos proyectos. Su visión y pasión son un faro para las nuevas generaciones de cineastas en Venezuela. ¡No te pierdas su película y su inspiradora historia!</p>
+            `
+        }
+    };
+
+    readMoreButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const articleId = this.dataset.articleId;
+            const item = articlesData[articleId];
+
+            if (item) {
+                articleModalLabel.textContent = item.title;
+                modalArticleContent.innerHTML = item.content;
+            }
+        });
+    });
+
+    // --- Lógica para abrir Modales de "En Cartelera" ---
+    const movieDetailsButtons = document.querySelectorAll('.movie-details-btn');
+    const moviesData = {
+        cartelera1: {
+            title: "Superman",
+            content: `
+                <p>Superman es una película de superhéroes estadounidense basada en DC Comics y protagonizada por el personaje del mismo nombre. Producida por DC Studios y distribuida por Warner Bros. Pictures, es la primera película del Universo DC (DCU) y un reinicio de la serie de películas Superman. La película está escrita y dirigida por James Gunn y está protagonizada por David Corenswet como Clark Kent/Superman,</p>
+                <p> junto a Rachel Brosnahan, Nicholas Hoult, Edi Gathegi, Anthony Carrigan, Nathan Fillion, Isabela Merced, Skyler Gisondo, Sara Sampaio, María Gabriela de Faría, Wendell Pierce, Alan Tudyk, Pruitt Taylor Vince, y Neva Howell. En la película, se explora el viaje de Superman para reconciliar su herencia alienígena con su familia humana.</p>
+            `
+        },
+        cartelera2: {
+            title: "Jurassic World",
+            content: `
+                <p>Jurassic World: Rebirth (Jurassic World: el renacer en España, Jurassic World: renace en Hispanoamérica) es una película británico-estadounidense de acción, aventura y ciencia ficción, dirigida por Gareth Edwards,escrita por David Koepp,</p>
+                <p​>producida por Frank Marshall y Steven Spielberg. Es la séptima película de la franquicia de Parque Jurásico y la cuarta entrega de la serie Jurassic World después de Jurassic World: Dominion (2022). Es protagonizada por Scarlett Johansson, Mahershala Ali, Jonathan Bailey, Rupert Friend, Manuel García Rulfo, Ed Skrein, Béchir Sylvain, Philippine Velge, Luna Blaise, Audrina Miranda y David Iacono</p>
+            `
+        },
+        cartelera3: {
+            title: "F1",
+            content: `
+                <p>F1 o F1: The Movie (conocida como F1: La película en Hispanoamérica y España) es una película dramática de acción deportiva estadounidense de 2025 dirigida por Joseph Kosinski, escrita por Ehren Kruger y producida por Jerry Bruckheimer que presenta el campeonato de carreras de Fórmula 1, creado en colaboración con la FIA, su organismo rector. La película es protagonizada por Brad Pitt (quien también es productor) a la cabeza con un elenco que incluye a Damson Idris, Kerry Condon, Tobias Menzies, Lewis Hamilton y Javier Bardem.</p>
+                <p>La trama sigue a Sonny Hayes (Pitt), un piloto de automovilismo estadounidense que regresa a la Fórmula 1 después de ausentarse unos 30 años para salvar del colapso al equipo desfavorecido APXGP de Rubén Cervantes (Bardem), su antiguo compañero de equipo.</p>
+            `
+        }
+    };
+
+    movieDetailsButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const itemId = this.dataset.itemId;
+            const item = moviesData[itemId];
+
+            if (item) {
+                articleModalLabel.textContent = item.title;
+                modalArticleContent.innerHTML = item.content;
+            }
+        });
+    });
+
+    // --- Lógica para abrir Modales de "Próximos Estrenos" ---
+    const releaseDetailsButtons = document.querySelectorAll('.release-details-btn');
+    const releasesData = {
+        estreno1: {
+            title: "Por todo lo alto",
+            content: `
+                <p>Por todo lo alto, título original en francés En fanfare, es una película francesa de 2024 dirigida por Emmanuel Courcol. La película es una comedia dramática con guion original escrito por el propio director en colaboración con Irène Muscari, Oriane Bonduel, Marianne Tomersy y Khaled Amara.</p>
+            `
+        },
+        estreno2: {
+            title: "Los tipos malos",
+            content: `
+                <p>Los tipos malos (título original en inglés: The Bad Guys) es una película de comedia policiaca animada por computadora basada en la popular serie de libros infantil del mismo nombre por Aaron Blabey, producida por DreamWorks Animation y distribuida por Universal Pictures. Es dirigida por Pierre Perifel en su debut como director a partir de un guion escrito por Etan Cohen y Hilary Winston, y es protagonizada por las voces de Sam Rockwell, Marc Maron, Craig Robinson, Anthony Ramos, Awkwafina, Richard Ayoade, Zazie Beetz, Lilly Singh, y Alex Borstein.</p>
+            `
+        }
+    };
+
+    releaseDetailsButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const itemId = this.dataset.itemId;
+            const item = releasesData[itemId];
+
+            if (item) {
+                articleModalLabel.textContent = item.title;
+                modalArticleContent.innerHTML = item.content;
+            }
+        });
+    });
+
+    // --- Lógica para abrir Modales de "Promociones" ---
+    const promoDetailsButtons = document.querySelectorAll('.promo-details-btn');
+    const promosData = {
+        promo1: {
+            title: "Promoción 2x1 los Martes: Detalles Completos",
+            content: `
+                <p>¡No te pierdas nuestra increíble promoción 2x1 en entradas todos los martes! Compra una entrada y llévate la segunda GRATIS. Válido para todas las funciones y películas, excepto estrenos muy recientes y eventos especiales. Aplicable en taquilla y online. ¡Ideal para disfrutar con amigos o pareja!</p>
+                <p>Condiciones aplican. Consulta los términos y condiciones en nuestra web o en la taquilla.</p>
+            `
+        },
+        promo2: {
+            title: "Combo Familiar: Disfruta al Máximo",
+            content: `
+                <p>Nuestro Combo Familiar incluye: 1 cotufa grande, 2 bebidas grandes, 2 cotufas medianas y 4 golosinas a elegir. ¡Perfecto para que toda la familia disfrute de la película sin preocuparse por nada! Ahorra dinero y disfruta de tus snacks favoritos.</p>
+                <p>Disponible en todos nuestros combos y con posibilidad de upgrade de bebidas por un costo adicional.</p>
+            `
+        },
+        promo3: {
+            title: "Celebración de Cumpleaños: Beneficios Especiales",
+            content: `
+                <p>¡Celebra tu cumpleaños en Cines Unidos y recibe un regalo especial! El cumpleañero recibe una entrada GRATIS y un combo de cotufas y bebida. Además, si vienes con 5 amigos o más, todos obtienen un descuento en sus entradas.</p>
+                <p>Se requiere presentar identificación que verifique la fecha de nacimiento. Aplican condiciones. Reserva tu celebración con antelación.</p>
+            `
+        }
+    };
+
+    promoDetailsButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const itemId = this.dataset.itemId;
+            const item = promosData[itemId];
+
+            if (item) {
+                articleModalLabel.textContent = item.title;
+                modalArticleContent.innerHTML = item.content;
+            }
+        });
+    });
+
+    // --- Lógica para abrir Modales de "Salas y Experiencias" ---
+    const roomDetailsButtons = document.querySelectorAll('.room-details-btn');
+    const roomsData = {
+        sala1: {
+            title: "Salas VIP: Un Lujo Inigualable",
+            content: `
+                <p>Experimenta el cine como nunca antes en nuestras exclusivas Salas VIP. Diseñadas para ofrecer el máximo confort, cuentan con amplios asientos reclinables de cuero, mesas auxiliares para tus snacks y un servicio de camarero directamente en tu asiento. Disfruta de una experiencia íntima y relajante.</p>
+                <p>Ideal para citas especiales o para darte un capricho. La privacidad y la comodidad están garantizadas en cada función.</p>
+            `
+        },
+        sala2: {
+            title: "Experiencia 4D: Siente la Película",
+            content: `
+                <p>Adéntrate en una nueva dimensión del entretenimiento con nuestra Experiencia 4D. Además de la proyección en 3D, tu asiento se moverá, vibrará y simulará efectos de viento, agua, niebla y olores, sincronizados con la acción en pantalla. Sentirás que eres parte de la historia.</p>
+                <p>Prepárate para una aventura multisensorial que va más allá de lo que tus ojos pueden ver. ¡La inmersión es total!</p>
+            `
+        }
+    };
+
+    roomDetailsButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const itemId = this.dataset.itemId;
+            const item = roomsData[itemId];
+
+            if (item) {
+                articleModalLabel.textContent = item.title;
+                modalArticleContent.innerHTML = item.content;
+            }
+        });
+    });
+
+});

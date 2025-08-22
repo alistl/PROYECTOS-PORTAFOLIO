@@ -1,0 +1,425 @@
+/* Importar fuentes de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght@400;700&display=swap');
+
+/* Colores personalizados (paleta para consistencia) */
+:root {
+    --primary-blue: #1815bf; /* Azul vibrante para acentos y elementos principales */
+    --dark-blue: #4d78d600;    /* Azul más oscuro para hover */
+    --light-blue-bg: #a0b6dc; /* Fondo azul muy suave para el cuerpo */
+    --text-dark: #000000;    /* Color de texto oscuro para títulos */
+    --text-muted: #060606;   /* Color de texto más claro para párrafos */
+    --card-bg: #e3e3e3;      /* Fondo de tarjetas */
+    --shadow-light: rgba(0, 0, 0, 0.08); /* Sombra ligera para elementos */
+    --shadow-medium: rgba(0, 0, 0, 0.15); /* Sombra media para hover */
+}
+
+body {
+    font-family: 'georgia', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--light-blue-bg); /* Fondo azul claro principal */
+    line-height: 1.6; /* Mejora la legibilidad de los párrafos */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'georgia', sans-serif;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+p {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--dark-blue);
+}
+
+---
+
+/* Barra de Navegación */
+.navbar {
+    box-shadow: 0 4px 8px var(--shadow-light); /* Sombra más pronunciada */
+    transition: all 0.3s ease-in-out;
+    .navbar { background-color: #e7f3e9; }; /* Fondo blanco para la barra */
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.9rem; /* Un poco más grande */
+    color: var(--primary-blue) !important;
+    letter-spacing: -0.5px; /* Ajuste sutil para el logo */
+}
+
+.nav-link {
+    font-weight: 500;
+    margin: 0 12px; /* Mayor espaciado */
+    color: var(--text-dark) !important; /* Color de texto oscuro para enlaces */
+    position: relative; /* Para el efecto de subrayado */
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-blue);
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%; /* Subrayado completo al hover y activo */
+}
+
+.nav-link:hover {
+    color: var(--primary-blue) !important; /* Resaltar al pasar el ratón */
+    transform: translateY(-2px); /* Ligero efecto de elevación */
+}
+
+.nav-link.active {
+    color: var(--primary-blue) !important;
+    font-weight: 600; /* Un poco más de peso para el activo */
+}
+
+/* Toggler de navegación para móviles */
+.navbar-toggler {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.5%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* Hero Section / Carrusel */
+.hero-section {
+    position: relative;
+    height: 80vh; /* Altura del carrusel */
+    min-height: 500px;
+    background-color: #343a40;/* Fondo oscuro si la imagen no carga */
+}
+
+.carousel-item img {
+    height: 80vh; /* Ajusta la altura de la imagen del carrusel */
+    object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse */
+     /* Oscurece la imagen para que el texto sea más legible */
+}
+
+.carousel-caption {
+     /* Fondo semi-transparente para el texto */
+    padding: 1.5rem;
+    border-radius: 8px;
+    bottom: 20%; /* Posiciona el caption más arriba */
+}
+
+.carousel-caption h5 {
+    font-family: 'georgia', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: #151790;
+}
+
+/* Secciones de Contenido */
+main.container {
+    padding-top: 80px; /* Espacio para la barra de navegación fija */
+}
+
+.section-title {
+    position: justify;
+    padding-bottom: 20px; /* Más espacio */
+    margin-bottom: 60px; /* Más margen abajo */
+    font-size: 3rem; /* Título de sección más grande */
+    color: var(--primary-blue);
+    text-shadow: 1px 1px 2px rgba(219, 228, 40, 0.1);
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100px; /* Línea un poco más larga */
+    height: 5px; /* Más gruesa */
+    background-color: var(--primary-blue);
+    border-radius: 3px;
+}
+
+.custom-card {
+    border: none;
+    border-radius: 15px; /* Bordes más redondeados */
+    overflow: hidden;
+    transition: all 0.4s ease; /* Transición más suave */
+    box-shadow: 0 6px 20px var(--shadow-light); /* Sombra más definida */
+    background-color: var(--card-bg);
+}
+
+.custom-card:hover {
+    transform: translateY(-8px); /* Efecto de elevación más notable */
+    box-shadow: 0 12px 30px var(--shadow-medium);
+}
+
+.card-img-top {
+    height: 220px; /* Altura un poco mayor para las imágenes de las tarjetas */
+    object-fit: cover;
+    border-top-left-radius: 15px; /* Bordes redondeados también en la imagen */
+    border-top-right-radius: 15px;
+}
+
+.card-body {
+    padding: 30px; /* Más padding interno */
+}
+
+.card-title {
+    font-size: 1.6rem; /* Título de tarjeta más grande */
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: var(--text-dark);
+}
+
+.card-text {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 25px; /* Más espacio antes del botón */
+}
+
+.read-more-btn {
+    border-radius: 30px; /* Botón más redondeado */
+    font-size: 1rem; /* Tamaño de fuente normal */
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--primary-blue); /* Borde claro */
+    color: var(--primary-blue);
+    background-color: transparent; /* Fondo transparente */
+}
+
+.read-more-btn:hover {
+    background-color: var(--primary-blue);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--shadow-light);
+}
+
+/* Contenido Adicional Oculto */
+.additional-content {
+    border-left: 6px solid var(--primary-blue) !important; /* Borde más grueso y del color principal */
+    box-shadow: 0 4px 15px var(--shadow-light);
+    border-radius: 10px;
+    margin-top: 50px !important; /* Más margen arriba */
+    padding: 30px !important; /* Más padding */
+    background-color: #f0f8ff; /* Un tono de azul muy suave para el contenido extendido */
+}
+
+.additional-content h3 {
+    color: var(--dark-blue); /* Título del contenido adicional con azul más oscuro */
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.additional-content p {
+    color: var(--text-dark);
+}
+
+---
+
+/* Pie de Página */
+footer {
+    background-color: var(--text-dark) !important; /* Fondo del pie de página más oscuro */
+    color: white;
+    padding: 50px 0; /* Mayor padding */
+    box-shadow: 0 -4px 8px rgba(0,0,0,.1);
+}
+
+footer p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+footer a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-size: 1.5rem; /* Iconos más grandes */
+    margin: 0 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--light-blue-bg); /* Un tono de azul muy claro al pasar el ratón */
+    transform: translateY(-3px) scale(1.1);
+}
+
+
+
+/* Responsividad */
+@media (max-width: 992px) {
+    .carousel-item {
+        height: 550px;
+    }
+    .carousel-caption h1 {
+        font-size: 3.2rem;
+    }
+    .carousel-caption p {
+        font-size: 1.4rem;
+    }
+    .section-title {
+        font-size: 2.5rem;
+    }
+    .card-title {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.6rem;
+    }
+    .carousel-item {
+        height: 450px;
+    }
+    .carousel-caption {
+        padding: 20px 30px;
+    }
+    .carousel-caption h1 {
+        font-size: 2.5rem;
+    }
+    .carousel-caption p {
+        font-size: 1.2rem;
+    }
+    .custom-btn {
+        padding: 12px 28px;
+        font-size: 1.1rem;
+    }
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 40px;
+    }
+    .card-body {
+        padding: 20px;
+    }
+    .card-title {
+        font-size: 1.3rem;
+    }
+    .read-more-btn {
+        font-size: 0.9rem;
+        padding: 8px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .carousel-item {
+        height: 350px;
+    }
+    .carousel-caption {
+        padding: 15px;
+        bottom: 5%;
+    }
+    .carousel-caption h1 {
+        font-size: 1.8rem;
+    }
+    .carousel-caption p {
+        font-size: 0.9rem;
+    }
+    .custom-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+    .additional-content {
+        padding: 20px !important;
+    }
+    .additional-content h3 {
+        font-size: 1.5rem;
+    }
+    footer {
+        padding: 30px 0;
+    }
+    footer a {
+        font-size: 1.2rem;
+        margin: 0 10px;
+    }
+}
+/* Estilos específicos para la sección de Login (sin cambios) */
+#login-section .card {
+    border-color: #495057;
+}
+
+#login-section .form-control {
+    background-color: #336591;
+    border-color: #6c757d;
+    color: #fff;
+}
+
+#login-section .form-control::placeholder {
+    color: #e0e0e0;
+}
+
+#login-section .form-control:focus {
+    background-color: #7d858e;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+#login-section .form-label {
+    color: #e9ecef;
+}
+
+/* Estilos para el modal (sin cambios) */
+.modal-content {
+    border-radius: 10px;
+}
+
+.modal-header {
+    border-bottom: none;
+    background-color: #f8f9fa;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.modal-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #343a40;
+}
+
+.modal-footer {
+    border-top: none;
+    background-color: #f8f9fa;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+/* Estilos específicos para la sección de Login */
+#login-section .card {
+    border-color: #1b4c7d; /* Un borde un poco más claro para la tarjeta del login */
+}
+
+#login-section .form-control {
+    background-color: #eeeff0; /* Fondo de los campos de input */
+    border-color: #6c757d;
+    color: #fff; /* Color del texto dentro de los campos */
+}
+
+#login-section .form-control::placeholder {
+    color: #000000; /* Color del placeholder */
+}
+
+#login-section .form-control:focus {
+    background-color: #7d858e; /* Color de fondo al enfocar */
+    border-color: #007bff; /* Borde azul al enfocar */
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25); /* Sombra azul al enfocar */
+}
+
+#login-section .form-label {
+    color: #e9ecef; /* Color de las etiquetas del formulario */
+}

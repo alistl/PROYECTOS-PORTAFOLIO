@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Informática - Cines Unidos Blog</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">Cines Unidos AliBlogs</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#en-cartelera">Cartelera</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#proximos-estrenos">Estrenos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#promociones">Promociones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#salas-experiencias">Salas</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="#noticias">Noticias</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#login-section">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero-section">
+        <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://stcinesunidoswebshared.blob.core.windows.net/sliders/HO00005414.jpg" class="d-block w-100" alt="Primer Slide">
+                    <div class="carousel-caption d-none d-md-block">
+                        
+                        
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://cinesunidosweb.blob.core.windows.net/slider/HO00005411.jpg" class="d-block w-100" alt="Segundo Slide">
+                    
+                </div>
+                <div class="carousel-item">
+                    <img src="https://stcinesunidoswebshared.blob.core.windows.net/sliders/HO00005563.jpg" class="d-block w-100" alt="Tercer Slide">
+                    
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <section class="text-center mb-5">
+            <h1 class="display-4 custom-heading">DESCUBRE LA EXPERIENCIA CINES UNIDOS</h1>
+            <p class="lead custom-paragraph">Sumérgete en el mundo del séptimo arte con nuestra selección de películas, próximos lanzamientos, promociones exclusivas y las mejores salas de cine.</p>
+        </section>
+
+        <section id="en-cartelera" class="my-5">
+            <h2 class="text-center mb-4 custom-heading">Películas en Cartelera</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://www.cinemascomics.com/wp-content/uploads/2025/06/Superman-2025-arrasa-en-sus-primeras-reacciones.jpg" class="card-img-top" alt="Película 1">
+                        <div class="card-body">
+                            <h5 class="card-title">En Cartelera: Superman (2025) </h5>
+                            <p class="card-text">En un mundo cínico que ha perdido la fe en la bondad, Superman lucha por reconciliar su herencia kryptoniana con su crianza humana en Smallville como Clark Kent. Mientras protege a la humanidad, encarna la verdad, la justicia y el estilo americano, desafiando una era que considera estos valores obsoletos. </p>
+                            <button type="button" class="btn btn-primary movie-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="cartelera1">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://cinesunidosweb.blob.core.windows.net/poster/HO00005406.jpg" class="card-img-top" alt="Película 2">
+                        <div class="card-body">
+                            <h5 class="card-title">En Cartelera: Jurassic World Renacimiento </h5>
+                            <p class="card-text">Cinco años después de los acontecimientos de Jurassic World Dominion, en la Tierra quedan pocos dinosaurios que viven en regiones ecuatoriales donde el clima se parece al de antaño. Las tres criaturas más grandes de esta biosfera tropical tienen en su ADN la clave.</p>
+                            <button type="button" class="btn btn-primary movie-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="cartelera2">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifoeZmwDylmbQ4XjkPHbqVglC9PC_-BDoVjqDw4A91N-hJWlKBHKI6gsMZSer0rpqrpbJ-rbfg3aloE0BY9Uh-9WrQh4UhswIFoQ1NgojRr4VVb6w6gJKB40Brbas4fZTBTmE8MKDolD1-UrxcKL0oXPEvJwvHUJrUfHQ0W9f8qRRjh67YloVSX5OSTWA/s1018/f1-la-pelicula-critica.jpg" class="card-img-top" alt="Película 3">
+                        <div class="card-body">
+                            <h5 class="card-title">En Cartelera: F1 La Película</h5>
+                            <p class="card-text">Sonny Hayes fue el fenómeno más prometedor de la Fórmula 1 en la década de 1990, hasta que un accidente en la pista acabó prácticamente con su carrera. Treinta años después es un piloto nómada a sueldo al que contacta su antiguo compañero de equipo, Rubén Cervantes, propietario de un equipo de Fórmula 1 al borde de la quiebra. </p>
+                            <button type="button" class="btn btn-primary movie-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="cartelera3">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proximos-estrenos" class="my-5 bg-light p-5 rounded">
+            <h2 class="text-center mb-4 custom-heading">Próximos Estrenos</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://cinesunidosweb.blob.core.windows.net/slider/HO00005589.jpg" class="card-img-top" alt="Estreno 1">
+                        <div class="card-body">
+                            <h5 class="card-title">Estreno:Por todo lo alto</h5>
+                            <p class="card-text">No te pierdas el primer gran estreno de la temporada.</p>
+                            <button type="button" class="btn btn-outline-secondary release-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="estreno1">Ver información</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://cinesunidosweb.blob.core.windows.net/slider/HO00005410.jpg" class="card-img-top" alt="Estreno 2">
+                        <div class="card-body">
+                            <h5 class="card-title">Estreno: Los Tipos Malos 2</h5>
+                            <p class="card-text">La película más esperada del año está por llegar.</p>
+                            <button type="button" class="btn btn-outline-secondary release-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="estreno2">Ver información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="promociones" class="my-5">
+            <h2 class="text-center mb-4 custom-heading">Promociones Exclusivas</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm text-center">
+                        <div class="card-body">
+                            <i class="fas fa-ticket-alt fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">2x1 los Martes</h5>
+                            <p class="card-text">Aprovecha nuestra promoción de 2x1 en entradas todos los martes.</p>
+                            <button type="button" class="btn btn-link promo-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="promo1">Más información</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm text-center">
+                        <div class="card-body">
+                            <i class="fas fa-popcorn fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">Combo Familiar</h5>
+                            <p class="card-text">El mejor combo de cotufas y bebidas para disfrutar en familia.</p>
+                            <button type="button" class="btn btn-link promo-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="promo2">Más información</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm text-center">
+                        <div class="card-body">
+                            <i class="fas fa-birthday-cake fa-3x text-info mb-3"></i>
+                            <h5 class="card-title">Celebración de Cumpleaños</h5>
+                            <p class="card-text">Celebra tu cumpleaños con nosotros y obtén beneficios especiales.</p>
+                            <button type="button" class="btn btn-link promo-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="promo3">Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="salas-experiencias" class="my-5 bg-light p-5 rounded">
+            <h2 class="text-center mb-4 custom-heading">Nuestras Salas y Experiencias</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://eldiario.com/wp-content/uploads/2020/07/tel%C3%A9fono-gratuito-cinesur.jpg" class="card-img-top" alt="Sala VIP">
+                        <div class="card-body">
+                            <h5 class="card-title">Salas VIP: El Confort Supremo</h5>
+                            <p class="card-text">Disfruta del máximo confort con asientos reclinables y servicio de camarero.</p>
+                            <button type="button" class="btn btn-primary room-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="sala1">Conocer Más</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://ciudadccs.info/gestor/archivos/imagenes/blobs/fileblob240509060635.jpg" class="card-img-top" alt="Experiencia 4D">
+                        <div class="card-body">
+                            <h5 class="card-title">Experiencia 4D: Inmersión Total</h5>
+                            <p class="card-text">Vive la película con efectos especiales que te sumergirán en la acción.</p>
+                            <button type="button" class="btn btn-primary room-details-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-item-id="sala2">Conocer Más</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section id="noticias" class="my-5">
+            <h2 class="text-center mb-4 custom-heading">Últimas Noticias</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://festivalcineindependiente.com/noticias/wp-content/uploads/2023/07/Poster-low-791x1024.jpg" class="card-img-top" alt="Noticia 1">
+                        <div class="card-body">
+                            <h5 class="card-title">Festival de Cine Independiente</h5>
+                            <p class="card-text">Descubre las joyas ocultas del cine que se proyectarán este mes.</p>
+                            <button type="button" class="btn btn-link read-more-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-article-id="noticia1">Leer Más &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyhw6KS0So2VFPKNAbG6m7FTSYs21J77kN3g&s" class="card-img-top" alt="Noticia 2">
+                        <div class="card-body">
+                            <h5 class="card-title">Tecnología de Sonido Inmersivo</h5>
+                            <p class="card-text">Cómo la nueva tecnología de sonido está transformando tu experiencia.</p>
+                            <button type="button" class="btn btn-link read-more-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-article-id="noticia2">Leer Más &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwB6wz91_TXiD-dfGHkAEfL1VBA0SHUFsCDA&s" class="card-img-top" alt="Noticia 3">
+                        <div class="card-body">
+                            <h5 class="card-title">Entrevista con Director Local</h5>
+                            <p class="card-text">Una charla exclusiva con el talento detrás de la última película venezolana.</p>
+                            <button type="button" class="btn btn-link read-more-btn" data-bs-toggle="modal" data-bs-target="#articleModal" data-article-id="noticia3">Leer Más &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="my-5 bg-light p-5 rounded">
+            <h2 class="text-center mb-4 custom-heading">Contáctanos</h2>
+            <p class="text-center mb-4">¿Tienes alguna pregunta o sugerencia? ¡No dudes en contactarnos!</p>
+            <form>
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="mensaje" class="form-label">Mensaje</label>
+                    <textarea class="form-control" id="mensaje" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+            </form>
+        </section>
+
+        <section id="login-section" class="my-5 p-5 rounded bg-dark text-white">
+            <h2 class="text-center mb-4 custom-heading text-white">Iniciar Sesión</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card bg-secondary text-white shadow-lg">
+                        <div class="card-body p-4">
+                            <form id="login-form">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">Usuario:</label>
+                                    <input type="text" class="form-control" id="username" placeholder="Tu nombre de usuario" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Contraseña:</label>
+                                    <input type="password" class="form-control" id="password" placeholder="Tu contraseña" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Acceder</button>
+                                <p id="login-message" class="mt-3 text-center d-none"></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 Cines Unidos Blog. Todos los derechos reservados.</p>
+            <div class="social-icons mt-3">
+                <a href="https://www.facebook.com/cinesunidosoficial/?locale=es_LA" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/cinesunidos?lang=bn" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/cinesunidos/?hl=es-la" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@cinesunidosve" class="text-white"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+    <div class="modal fade" id="articleModal" tabindex="-1" aria-labelledby="articleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="articleModalLabel">Título de la Noticia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalArticleContent"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
